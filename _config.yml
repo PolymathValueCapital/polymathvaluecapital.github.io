@@ -22,6 +22,9 @@ collections:
   research:
     output: true
     permalink: /research/:name/
+  letters:
+    output: true
+    permalink: /letters/:name/
 
 defaults:
   - scope:
@@ -29,6 +32,11 @@ defaults:
       type: research
     values:
       layout: note
+  - scope:
+      path: ""
+      type: letters
+    values:
+      layout: letter
 
 plugins:
   - jekyll-seo-tag

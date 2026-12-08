@@ -1,0 +1,22 @@
+{% assign p = include.p %}
+{% if p.exit_date %}
+  {% assign px = p.exit_price %}{% assign bx = p.benchmark_exit %}
+{% else %}
+  {% assign px = p.current_price %}{% assign bx = site.data.portfolio.benchmark.current %}
+{% endif %}
+{% assign ret = px | times: 1.0 | divided_by: p.entry_price | minus: 1 | times: 100 | round: 1 %}
+{% assign bret = bx | times: 1.0 | divided_by: p.benchmark_entry | minus: 1 | times: 100 | round: 1 %}
+{% assign rel = ret | minus: bret | round: 1 %}
+<tr>
+  <td class="pos-company">
+    {% if p.note %}<a href="{{ '/research/' | append: p.note | append: '/' | relative_url }}">{{ p.company }}</a>{% else %}{{ p.company }}{% endif %}
+    <span class="note-ticker">{% if p.exchange %}{{ p.exchange }}:{% endif %}{{ p.ticker }}</span>
+  </td>
+  <td>{{ p.entry_date | date: '%b %-d, %Y' }}</td>
+  {% if p.exit_date %}<td>{{ p.exit_date | date: '%b %-d, %Y' }}</td>{% else %}<td class="num">{{ p.weight }}%</td>{% endif %}
+  <td class="num">{% include money.html v=p.entry_price %}</td>
+  <td class="num">{% include money.html v=px %}</td>
+  <td class="num {% if ret < 0 %}neg{% else %}pos{% endif %}">{% if ret >= 0 %}+{% endif %}{{ ret }}%</td>
+  <td class="num">{% if bret >= 0 %}+{% endif %}{{ bret }}%</td>
+  <td class="num {% if rel < 0 %}neg{% else %}pos{% endif %}">{% if rel >= 0 %}+{% endif %}{{ rel }} pts</td>
+</tr>

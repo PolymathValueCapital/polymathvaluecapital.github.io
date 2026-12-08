@@ -3,7 +3,8 @@ layout: default
 title: Polymath Value Capital
 ---
 {% assign notes = site.research | sort: 'date' | reverse %}
-{% assign owned = site.research | where: 'status', 'Owned' %}
+{% assign owned = site.data.portfolio.positions | where_exp: 'p', 'p.exit_date == nil' %}
+{% assign letters = site.letters | sort: 'date' | reverse %}
 {% assign passed = site.research | where: 'status', 'Passed' %}
 {% assign watch = site.research | where: 'status', 'Watchlist' %}
 
@@ -105,7 +106,7 @@ title: Polymath Value Capital
         <p class="eyebrow">The Record</p>
         <h2>Recent research</h2>
       </header>
-      <a class="link-arrow" href="{{ '/research/' | relative_url }}">View the full record <span>&rarr;</span></a>
+      <a class="link-arrow" href="{{ '/research/' | relative_url }}">All research notes <span>&rarr;</span></a>
     </div>
     {% if notes.size > 0 %}
     <ul class="note-list">
@@ -118,6 +119,21 @@ title: Polymath Value Capital
       <p>The first research notes are in preparation.</p>
     </div>
     {% endif %}
+
+    <div class="record-cards">
+      <a class="record-card" href="{{ '/portfolio/' | relative_url }}">
+        <span class="eyebrow">Model Portfolio</span>
+        <span class="record-card-title">{% if owned.size > 0 %}{{ owned.size }} open position{% if owned.size != 1 %}s{% endif %}{% else %}Dated entries, measured honestly{% endif %}</span>
+        <span class="record-card-text">Every position is entered on the day its note is published and measured against the S&amp;P 500, losses included.</span>
+        <span class="link-arrow">View the portfolio <span>&rarr;</span></span>
+      </a>
+      <a class="record-card" href="{{ '/letters/' | relative_url }}">
+        <span class="eyebrow">Letters</span>
+        <span class="record-card-title">{% if letters.size > 0 %}{{ letters.first.title }}{% else %}Letters to partners{% endif %}</span>
+        <span class="record-card-text">What we bought, what we passed on, what we got wrong and what we learned, written once a year.</span>
+        <span class="link-arrow">Read the letters <span>&rarr;</span></span>
+      </a>
+    </div>
   </div>
 </section>
 

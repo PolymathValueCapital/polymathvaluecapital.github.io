@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{% capture eyebrow %}{{ page.period | default: 'Letter' }}{% endcapture %}
+{% include page-hero.html title=page.title eyebrow=eyebrow lede=page.summary %}
+
+<article class="page-body letter">
+  <div class="wrap narrow">
+    <p class="back back-dark"><a href="{{ '/letters/' | relative_url }}">&larr; All letters</a></p>
+    <p class="letter-date">{{ page.date | date: '%B %-d, %Y' }}</p>
+    <div class="prose letter-body">
+      {{ content }}
+    </div>
+    <div class="signature">
+      {% include monogram.html %}
+      <span>Polymath Value Capital</span>
+    </div>
+    {% include ornament.html %}
+    <aside class="note-disclaimer">
+      This letter reflects the author's personal views at the date shown and refers to a model portfolio, not managed client money. It is not investment advice. See <a href="{{ '/disclosures/' | relative_url }}">Disclosures</a>.
+    </aside>
+  </div>
+</article>

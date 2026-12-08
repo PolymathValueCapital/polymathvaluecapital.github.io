@@ -1,0 +1,30 @@
+---
+layout: default
+title: Letters
+description: Annual and periodic letters from Polymath Value Capital on decisions made, decisions avoided and lessons learned.
+---
+{% assign letters = site.letters | sort: 'date' | reverse %}
+{% include page-hero.html title="Letters to partners" eyebrow="Letters" lede="Written as if to partners who trusted us with their capital: what we bought, what we passed on, what we got wrong, and what we learned." width="full" %}
+
+<section class="page-body">
+  <div class="wrap">
+    {% if letters.size > 0 %}
+    <ul class="letter-list">
+      {% for l in letters %}
+      <li>
+        <a href="{{ l.url | relative_url }}">
+          <span class="letter-period">{{ l.period }}</span>
+          <span class="letter-main">
+            <span class="letter-title">{{ l.title }}</span>
+            {% if l.summary %}<span class="letter-summary">{{ l.summary }}</span>{% endif %}
+          </span>
+          <span class="letter-read">Read <span>&rarr;</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty"><p>The first annual letter will be published at the close of {{ site.founded | plus: 1 }}.</p></div>
+    {% endif %}
+  </div>
+</section>

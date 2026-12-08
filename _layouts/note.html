@@ -12,6 +12,7 @@ layout: default
       <div><dt>Published</dt><dd>{{ page.date | date: '%B %-d, %Y' }}</dd></div>
       {% if page.updated %}<div><dt>Updated</dt><dd>{{ page.updated | date: '%B %-d, %Y' }}</dd></div>{% endif %}
       {% if page.hours %}<div><dt>Research time</dt><dd>~{{ page.hours }} hours</dd></div>{% endif %}
+    {% if page.model %}<div><dt>Valuation model</dt><dd><a href="{{ page.model | relative_url }}">Download</a></dd></div>{% endif %}
     </dl>
 
     <div class="prose">

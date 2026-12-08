@@ -1,0 +1,31 @@
+# Polymath Value Capital — model portfolio
+#
+# This file drives the Portfolio page. Returns are calculated automatically.
+# Always write prices as decimals (e.g. 152.00, not 152).
+#
+# To ADD a position, copy the example block below into `positions:`, remove the
+# leading "# " from each line, and fill it in on the day you publish the note.
+#
+#   - company: Acme Corporation
+#     ticker: ACME
+#     exchange: NYSE
+#     note: acme-corp              # file name of the research note, without .md
+#     entry_date: 2027-01-15
+#     entry_price: 152.00          # closing price on entry date
+#     benchmark_entry: 590.00      # benchmark closing level on entry date
+#     weight: 10                   # intended position size, % of portfolio
+#     current_price: 152.00        # update whenever you refresh `as_of`
+#
+# To CLOSE a position, add these three lines to it (current_price is then ignored):
+#
+#     exit_date: 2028-06-30
+#     exit_price: 210.00
+#     benchmark_exit: 640.00
+
+as_of: 2026-12-08              # date the current prices below were last updated
+
+benchmark:
+  name: S&P 500 (SPY)
+  current: 0.00                # benchmark level on the as_of date
+
+positions: []

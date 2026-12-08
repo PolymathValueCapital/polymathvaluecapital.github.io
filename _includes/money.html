@@ -1,0 +1,1 @@
+{%- assign _c = include.v | times: 100.0 | round | plus: 0 -%}{%- assign _d = _c | divided_by: 100 -%}{%- assign _r = _c | modulo: 100 -%}{{ _d }}.{% if _r < 10 %}0{% endif %}{{ _r }}

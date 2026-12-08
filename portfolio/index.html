@@ -1,0 +1,64 @@
+---
+layout: default
+title: Portfolio
+description: The Polymath Value Capital model portfolio, with dated entries and returns measured against the S&P 500.
+---
+{% assign pf = site.data.portfolio %}
+{% assign open = pf.positions | where_exp: "p", "p.exit_date == nil" %}
+{% assign closed = pf.positions | where_exp: "p", "p.exit_date != nil" %}
+{% include page-hero.html title="The model portfolio" eyebrow="Portfolio" lede="Every position is entered on the day its research note is published, at that day's closing price, and measured against the S&P 500 from the same date. Exits and mistakes stay on the record." width="full" %}
+
+<section class="page-body">
+  <div class="wrap">
+
+    <div class="record-head">
+      <header class="section-label">
+        <span class="numeral">I</span>
+        <p class="eyebrow">Open Positions</p>
+        <h2>Current holdings</h2>
+      </header>
+      {% if open.size > 0 %}<p class="as-of">Prices as of {{ pf.as_of | date: '%B %-d, %Y' }}</p>{% endif %}
+    </div>
+
+    {% if open.size > 0 %}
+    <div class="table-wrap">
+      <table class="positions">
+        <thead><tr><th>Company</th><th>Entered</th><th class="num">Weight</th><th class="num">Entry</th><th class="num">Current</th><th class="num">Return</th><th class="num">{{ pf.benchmark.name }}</th><th class="num">Relative</th></tr></thead>
+        <tbody>{% for p in open %}{% include position-row.html p=p %}{% endfor %}</tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><p>No positions yet. The first will be entered when a business meets our standards at the right price.</p></div>
+    {% endif %}
+
+    {% if closed.size > 0 %}
+    <header class="section-label" style="margin-top:5rem">
+      <span class="numeral">II</span>
+      <p class="eyebrow">Closed Positions</p>
+      <h2>Realized results</h2>
+    </header>
+    <div class="table-wrap">
+      <table class="positions">
+        <thead><tr><th>Company</th><th>Entered</th><th>Exited</th><th class="num">Entry</th><th class="num">Exit</th><th class="num">Return</th><th class="num">{{ pf.benchmark.name }}</th><th class="num">Relative</th></tr></thead>
+        <tbody>{% for p in closed %}{% include position-row.html p=p %}{% endfor %}</tbody>
+      </table>
+    </div>
+    {% endif %}
+
+    <div class="method">
+      <header class="section-label">
+        <span class="numeral">{% if closed.size > 0 %}III{% else %}II{% endif %}</span>
+        <p class="eyebrow">Method</p>
+        <h2>How the record is kept</h2>
+      </header>
+      <ol class="method-list">
+        <li><strong>Entry.</strong> A position is entered at the closing price on the day its research note is published. The note and the entry share a date in the public commit history, so neither can be backdated.</li>
+        <li><strong>Benchmark.</strong> Each position is compared with the {{ pf.benchmark.name }} over exactly the same period.</li>
+        <li><strong>Weights.</strong> Weights are the intended size of each position in a concentrated, unleveraged portfolio. No shorting, options or margin.</li>
+        <li><strong>Returns.</strong> Returns are price returns, excluding dividends, for both positions and benchmark.</li>
+        <li><strong>Exits.</strong> Closed positions remain on this page permanently, including the ones that lost money.</li>
+      </ol>
+      <p class="method-note">This is a model portfolio for research purposes, not a record of managed client money. See <a href="{{ '/disclosures/' | relative_url }}">Disclosures</a>.</p>
+    </div>
+  </div>
+</section>

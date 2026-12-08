@@ -1,0 +1,10 @@
+<li class="note-row">
+  <a href="{{ include.note.url | relative_url }}">
+    <span class="note-date">{{ include.note.date | date: '%b %Y' }}</span>
+    <span class="note-main">
+      <span class="note-company">{{ include.note.company }}{% if include.note.ticker %} <span class="note-ticker">{{ include.note.ticker }}</span>{% endif %}</span>
+      <span class="note-title">{{ include.note.title }}</span>
+    </span>
+    <span class="status status-{{ include.note.status | slugify }}">{{ include.note.status }}</span>
+  </a>
+</li>

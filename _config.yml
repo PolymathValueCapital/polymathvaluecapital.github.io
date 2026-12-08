@@ -1,0 +1,36 @@
+title: Polymath Value Capital
+tagline: Patient capital. Rigorous research. A long horizon.
+description: >-
+  Polymath Value Capital is an independent value investing practice focused on
+  understanding a small number of businesses deeply and owning them for the long term.
+email: polymathvaluecapital@gmail.com
+founded: 2026
+
+# If the repository is named <username>.github.io, leave baseurl empty.
+# If it has any other name (e.g. "website"), set baseurl: "/website".
+url: ""
+baseurl: ""
+
+markdown: kramdown
+permalink: pretty
+
+collections:
+  research:
+    output: true
+    permalink: /research/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: research
+    values:
+      layout: note
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - _templates
+  - Gemfile
+  - Gemfile.lock

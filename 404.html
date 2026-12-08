@@ -3,9 +3,9 @@ layout: default
 title: Page not found
 permalink: /404.html
 ---
-<section class="page wrap narrow center">
-  <p class="eyebrow">404</p>
-  <h1>Page not found</h1>
-  <p class="lede">The page you were looking for does not exist.</p>
-  <a class="btn" href="{{ '/' | relative_url }}">Return home</a>
+{% include page-hero.html title="Page not found" eyebrow="404" lede="The page you were looking for does not exist or has moved." %}
+<section class="page-body">
+  <div class="wrap narrow">
+    <a class="btn btn-navy" href="{{ '/' | relative_url }}">Return home</a>
+  </div>
 </section>

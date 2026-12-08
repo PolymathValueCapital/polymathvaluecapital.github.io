@@ -1,8 +1,11 @@
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="{{ '/' | relative_url }}">
-      <span class="wordmark-mark">PVC</span>
-      <span class="wordmark-name">Polymath Value Capital</span>
+    <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Polymath Value Capital, home">
+      {% include monogram.html %}
+      <span class="wordmark-text">
+        <span class="wordmark-name">Polymath</span>
+        <span class="wordmark-sub">Value Capital</span>
+      </span>
     </a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">
     <label for="nav-toggle" class="nav-toggle-label"><span></span></label>

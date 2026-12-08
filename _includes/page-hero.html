@@ -1,0 +1,9 @@
+<section class="page-hero">
+  <div class="hero-rosette small" aria-hidden="true"></div>
+  <div class="wrap {{ include.width | default: 'narrow' }}">
+    {% if include.back %}<p class="back"><a href="{{ '/research/' | relative_url }}">&larr; The research record</a></p>{% endif %}
+    {% if include.eyebrow %}<p class="kicker"><span class="kicker-rule"></span>{{ include.eyebrow }}</p>{% endif %}
+    <h1>{{ include.title }}</h1>
+    {% if include.lede %}<p class="page-lede">{{ include.lede }}</p>{% endif %}
+  </div>
+</section>

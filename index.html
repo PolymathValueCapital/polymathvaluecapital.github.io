@@ -5,109 +5,108 @@ title: Polymath Value Capital
 {% assign notes = site.research | sort: 'date' | reverse %}
 {% assign owned = site.research | where: 'status', 'Owned' %}
 {% assign passed = site.research | where: 'status', 'Passed' %}
+{% assign watch = site.research | where: 'status', 'Watchlist' %}
 
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Independent Value Investing &middot; Est. {{ site.founded }}</p>
-    <h1 class="hero-title">Understand the business.<br>Buy with a margin of safety.<br>Wait.</h1>
+  <div class="hero-rosette" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="kicker"><span class="kicker-rule"></span>Independent Value Investing &middot; Est. {{ site.founded }}</p>
+    <h1 class="hero-title">Understand the business.<br>Buy with a margin of safety.<br><em>Wait.</em></h1>
     <p class="hero-sub">Polymath Value Capital studies a small number of businesses in depth and commits capital only when the price, the business and the people line up.</p>
     <div class="hero-actions">
-      <a class="btn" href="{{ '/research/' | relative_url }}">Read the research</a>
-      <a class="btn btn-ghost" href="#approach">Our approach</a>
+      <a class="btn btn-gold" href="{{ '/research/' | relative_url }}">Read the research</a>
+      <a class="btn btn-outline-light" href="#approach">Our approach</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="wrap stats">
+      <div><span class="stat-num">{{ site.research | size }}</span><span class="stat-label">Companies studied</span></div>
+      <div><span class="stat-num">{{ owned | size }}</span><span class="stat-label">Owned</span></div>
+      <div><span class="stat-num">{{ watch | size }}</span><span class="stat-label">On watch</span></div>
+      <div><span class="stat-num">{{ passed | size }}</span><span class="stat-label">Passed</span></div>
     </div>
   </div>
 </section>
 
 <section id="firm" class="section">
   <div class="wrap grid-2">
-    <div>
+    <header class="section-label">
+      <span class="numeral">I</span>
       <p class="eyebrow">The Firm</p>
       <h2>A research-first investment practice</h2>
-    </div>
+    </header>
     <div class="prose">
-      <p>Polymath Value Capital is an independent value investing practice. We read annual reports, filings and industry material, and we write down what we learn. When we cannot understand a business well enough to judge its value, we say so and move on.</p>
+      <p class="first">Polymath Value Capital is an independent value investing practice. We read annual reports, filings and industry material, and we write down what we learn. When we cannot understand a business well enough to judge its value, we say so and move on.</p>
       <p>The firm is a five-year project to build a public, verifiable record of that work. Every company studied, whether owned or passed over, is documented here with the reasoning and the date it was written.</p>
       <p>The name reflects how we work: good investment decisions draw on many fields, including accounting, economics, psychology, history and engineering, not on finance alone.</p>
+
+      <div class="founder">
+        <div class="founder-mark">{% include monogram.html %}</div>
+        <div>
+          <p class="founder-role">Founder &amp; Portfolio Manager</p>
+          <p class="founder-name">The Principal</p>
+          <p class="founder-bio">Polymath Value Capital is run by a single principal who writes under the firm&rsquo;s name.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section-tint">
-  <div class="wrap grid-2">
-    <div>
-      <p class="eyebrow">Founder</p>
-      <h2>The Principal</h2>
-      <p class="muted">Founder &amp; Portfolio Manager</p>
-    </div>
-    <div class="prose">
-      <p>Polymath Value Capital is run by a single principal who writes under the firm&rsquo;s name.</p>
-    </div>
-  </div>
-</section>
-
-<section id="approach" class="section">
-  <div class="wrap narrow">
-    <p class="eyebrow">Our Approach</p>
-    <h2>Owning businesses, not trading tickers</h2>
+<section id="approach" class="section section-ivory-deep">
+  <div class="wrap narrow center-head">
+    <header class="section-label centered">
+      <span class="numeral">II</span>
+      <p class="eyebrow">Our Approach</p>
+      <h2>Owning businesses, not trading tickers</h2>
+      {% include ornament.html %}
+    </header>
     <div class="prose large">
-      <p>A share is part ownership of a real business. Its long-run value comes from the cash that business generates for its owners over its life, not from where the quoted price happens to be today.</p>
+      <p class="dropcap">A share is part ownership of a real business. Its long-run value comes from the cash that business generates for its owners over its life, not from where the quoted price happens to be today.</p>
       <p>Our job is to estimate that value conservatively and buy only when the market offers it at a meaningful discount: a margin of safety that protects us when we are wrong, which we will sometimes be.</p>
-      <p>We favor businesses with durable competitive advantages, honest and capable management, and balance sheets that survive bad years. We would rather understand a few companies deeply than know many companies a little.</p>
+      <p>We favor businesses with durable competitive advantages, honest and capable management, and balance sheets that survive bad years.</p>
       <p>We hold few positions, turn over the portfolio rarely, and treat volatility as a source of opportunity rather than a measure of risk.</p>
     </div>
   </div>
 </section>
 
-<section id="principles" class="section section-tint">
+<section class="quote-band">
+  <div class="quote-rosette" aria-hidden="true"></div>
+  <div class="wrap narrow">
+    <blockquote>
+      <p>&ldquo;We would rather understand a few companies deeply than know many companies a little.&rdquo;</p>
+    </blockquote>
+  </div>
+</section>
+
+<section id="principles" class="section">
   <div class="wrap">
-    <p class="eyebrow">Principles</p>
-    <h2>How we work</h2>
-    <ol class="values">
-      <li>
-        <h3>Intellectual honesty</h3>
-        <p>We record what we believed and when, including our mistakes. A record that hides errors is worthless.</p>
-      </li>
-      <li>
-        <h3>Circle of competence</h3>
-        <p>We act only where we understand the business. "Too hard" is a legitimate and frequent conclusion.</p>
-      </li>
-      <li>
-        <h3>Patience</h3>
-        <p>We are willing to wait years for the right price and to hold for years once we own a business.</p>
-      </li>
-      <li>
-        <h3>Independent thinking</h3>
-        <p>We form our own views from primary sources and are comfortable disagreeing with the crowd when the facts support it.</p>
-      </li>
-      <li>
-        <h3>Many disciplines</h3>
-        <p>We draw on ideas from across fields to see a business more completely than a spreadsheet alone allows.</p>
-      </li>
-      <li>
-        <h3>Stewardship</h3>
-        <p>We treat every dollar as though it belonged to someone who trusted us with it, because one day it will.</p>
-      </li>
+    <header class="section-label centered">
+      <span class="numeral">III</span>
+      <p class="eyebrow">Principles</p>
+      <h2>How we work</h2>
+      {% include ornament.html %}
+    </header>
+    <ol class="principles">
+      <li><span class="p-num">i.</span><h3>Intellectual honesty</h3><p>We record what we believed and when, including our mistakes. A record that hides errors is worthless.</p></li>
+      <li><span class="p-num">ii.</span><h3>Circle of competence</h3><p>We act only where we understand the business. &ldquo;Too hard&rdquo; is a legitimate and frequent conclusion.</p></li>
+      <li><span class="p-num">iii.</span><h3>Patience</h3><p>We are willing to wait years for the right price and to hold for years once we own a business.</p></li>
+      <li><span class="p-num">iv.</span><h3>Independent thinking</h3><p>We form our own views from primary sources and are comfortable disagreeing with the crowd when the facts support it.</p></li>
+      <li><span class="p-num">v.</span><h3>Many disciplines</h3><p>We draw on ideas from across fields to see a business more completely than a spreadsheet alone allows.</p></li>
+      <li><span class="p-num">vi.</span><h3>Stewardship</h3><p>We treat every dollar as though it belonged to someone who trusted us with it, because one day it will.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="record" class="section">
+<section id="record" class="section section-ivory-deep">
   <div class="wrap">
-    <div class="section-head">
-      <div>
+    <div class="record-head">
+      <header class="section-label">
+        <span class="numeral">IV</span>
         <p class="eyebrow">The Record</p>
         <h2>Recent research</h2>
-      </div>
-      <a class="link-arrow" href="{{ '/research/' | relative_url }}">All research &rarr;</a>
+      </header>
+      <a class="link-arrow" href="{{ '/research/' | relative_url }}">View the full record <span>&rarr;</span></a>
     </div>
-
-    <div class="stats">
-      <div><span class="stat-num">{{ site.research | size }}</span><span class="stat-label">Companies studied</span></div>
-      <div><span class="stat-num">{{ owned | size }}</span><span class="stat-label">Owned</span></div>
-      <div><span class="stat-num">{{ passed | size }}</span><span class="stat-label">Passed</span></div>
-      <div><span class="stat-num">{{ site.founded }}</span><span class="stat-label">Record began</span></div>
-    </div>
-
     {% if notes.size > 0 %}
     <ul class="note-list">
       {% for note in notes limit: 5 %}
@@ -115,16 +114,21 @@ title: Polymath Value Capital
       {% endfor %}
     </ul>
     {% else %}
-    <p class="empty">The first research notes are in progress.</p>
+    <div class="empty">
+      <p>The first research notes are in preparation.</p>
+    </div>
     {% endif %}
   </div>
 </section>
 
-<section id="contact" class="section section-dark">
-  <div class="wrap narrow center">
-    <p class="eyebrow">Contact</p>
-    <h2>Correspondence is welcome</h2>
-    <p>For questions about our research, or to discuss a business, please write to us.</p>
-    <a class="btn btn-light" href="mailto:{{ site.email }}">{{ site.email }}</a>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-frame">
+      {% include monogram.html class="contact-mark" %}
+      <p class="eyebrow">Correspondence</p>
+      <h2>We welcome thoughtful conversation</h2>
+      <p>For questions about our research, or to discuss a business, please write to us.</p>
+      <a class="btn btn-gold" href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </div>
   </div>
 </section>

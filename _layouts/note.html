@@ -1,27 +1,26 @@
 ---
 layout: default
 ---
-<article class="note wrap narrow">
-  <p class="back"><a href="{{ '/research/' | relative_url }}">&larr; All research</a></p>
-  <header class="page-head">
-    <p class="eyebrow">{{ page.company }}{% if page.ticker %} &middot; {{ page.exchange }}{% if page.exchange %}:{% endif %}{{ page.ticker }}{% endif %}</p>
-    <h1>{{ page.title }}</h1>
-    {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
-  </header>
+{% capture eyebrow %}{{ page.company }}{% if page.ticker %} &middot; {% if page.exchange %}{{ page.exchange }}:{% endif %}{{ page.ticker }}{% endif %}{% endcapture %}
+{% include page-hero.html title=page.title eyebrow=eyebrow lede=page.summary back=true %}
 
-  <dl class="note-meta">
-    <div><dt>Status</dt><dd><span class="status status-{{ page.status | slugify }}">{{ page.status }}</span></dd></div>
-    {% if page.sector %}<div><dt>Sector</dt><dd>{{ page.sector }}</dd></div>{% endif %}
-    <div><dt>Published</dt><dd>{{ page.date | date: '%B %-d, %Y' }}</dd></div>
-    {% if page.updated %}<div><dt>Updated</dt><dd>{{ page.updated | date: '%B %-d, %Y' }}</dd></div>{% endif %}
-    {% if page.hours %}<div><dt>Research time</dt><dd>~{{ page.hours }} hours</dd></div>{% endif %}
-  </dl>
+<article class="page-body note">
+  <div class="wrap narrow">
+    <dl class="note-meta">
+      <div><dt>Status</dt><dd><span class="status status-{{ page.status | slugify }}">{{ page.status }}</span></dd></div>
+      {% if page.sector %}<div><dt>Sector</dt><dd>{{ page.sector }}</dd></div>{% endif %}
+      <div><dt>Published</dt><dd>{{ page.date | date: '%B %-d, %Y' }}</dd></div>
+      {% if page.updated %}<div><dt>Updated</dt><dd>{{ page.updated | date: '%B %-d, %Y' }}</dd></div>{% endif %}
+      {% if page.hours %}<div><dt>Research time</dt><dd>~{{ page.hours }} hours</dd></div>{% endif %}
+    </dl>
 
-  <div class="prose">
-    {{ content }}
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    {% include ornament.html %}
+    <aside class="note-disclaimer">
+      This note records the author's personal research and opinions at the date shown. It is not investment advice. The author may hold, buy or sell positions in the securities discussed without notice. See <a href="{{ '/disclosures/' | relative_url }}">Disclosures</a>.
+    </aside>
   </div>
-
-  <aside class="note-disclaimer">
-    This note records the author's personal research and opinions at the date shown. It is not investment advice. The author may hold, buy or sell positions in the securities discussed without notice. See the <a href="{{ '/disclosures/' | relative_url }}">Disclosures</a>.
-  </aside>
 </article>

@@ -4,27 +4,25 @@ title: Research
 description: Company research notes from Polymath Value Capital, covering businesses owned, watched and passed over.
 ---
 {% assign notes = site.research | sort: 'date' | reverse %}
-<section class="page wrap">
-  <header class="page-head narrow-left">
-    <p class="eyebrow">Research</p>
-    <h1>The research record</h1>
-    <p class="lede">Every company we study is written up here: the ones we own, the ones we are watching and the ones we passed over. Each note is dated so the record can be judged against what happened next.</p>
-  </header>
+{% include page-hero.html title="The research record" eyebrow="Research" lede="Every company we study is written up here: the ones we own, the ones we are watching and the ones we passed over. Each note is dated so the record can be judged against what happened next." width="full" %}
 
-  <div class="legend">
-    <span class="status status-researching">Researching</span> Work in progress
-    <span class="status status-watchlist">Watchlist</span> Good business, waiting for price
-    <span class="status status-owned">Owned</span> In the portfolio
-    <span class="status status-passed">Passed</span> Decided not to invest
+<section class="page-body">
+  <div class="wrap">
+    <div class="legend">
+      <span><span class="status status-researching">Researching</span> Work in progress</span>
+      <span><span class="status status-watchlist">Watchlist</span> Good business, awaiting price</span>
+      <span><span class="status status-owned">Owned</span> In the portfolio</span>
+      <span><span class="status status-passed">Passed</span> Decided not to invest</span>
+    </div>
+
+    {% if notes.size > 0 %}
+    <ul class="note-list">
+      {% for note in notes %}
+        {% include note-row.html note=note %}
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty"><p>The first research notes are in preparation.</p></div>
+    {% endif %}
   </div>
-
-  {% if notes.size > 0 %}
-  <ul class="note-list">
-    {% for note in notes %}
-      {% include note-row.html note=note %}
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p class="empty">The first research notes are in progress. Check back soon.</p>
-  {% endif %}
 </section>

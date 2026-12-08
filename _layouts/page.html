@@ -1,13 +1,9 @@
 ---
 layout: default
 ---
-<article class="page wrap narrow">
-  <header class="page-head">
-    {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
-    <h1>{{ page.title }}</h1>
-    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
-  </header>
-  <div class="prose">
+{% include page-hero.html title=page.title eyebrow=page.eyebrow lede=page.lede %}
+<article class="page-body">
+  <div class="wrap narrow prose">
     {{ content }}
   </div>
 </article>
